@@ -22,6 +22,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
 }
 
 button,
@@ -385,12 +386,32 @@ main {
 }
 
 .match-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: 14px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #101512;
   color: var(--muted);
   padding: 12px;
+}
+
+.match-pill {
+  display: grid;
+  gap: 3px;
+  min-width: 74px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 8px 10px;
+}
+
+.match-pill strong {
+  color: var(--muted);
+  font-size: 0.68rem;
+  text-transform: uppercase;
 }
 
 .scoreboard + button {
@@ -400,8 +421,8 @@ main {
 
 .player-row {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
   align-items: center;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -411,10 +432,36 @@ main {
 
 .player-row.is-active {
   border-color: var(--accent);
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.player-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.player-number {
+  display: grid;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.player-name-block {
+  min-width: 0;
 }
 
 .player-row strong {
   display: block;
+  min-width: 0;
   overflow-wrap: anywhere;
 }
 
@@ -425,8 +472,14 @@ main {
 .player-record {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 6px;
   margin-top: 6px;
+}
+
+.player-score-block {
+  display: grid;
+  justify-items: end;
 }
 
 .record-pill {
@@ -440,6 +493,7 @@ main {
 .player-score {
   font-size: 1.8rem;
   font-weight: 800;
+  line-height: 1;
 }
 
 @keyframes score-pop {
@@ -616,29 +670,288 @@ main {
 }
 
 @media (max-width: 720px) {
+  body {
+    min-width: 320px;
+  }
+
   main,
   .topbar {
-    padding-left: 14px;
-    padding-right: 14px;
+    padding-left: 10px;
+    padding-right: 10px;
   }
 
-  .topbar,
-  .current-player {
+  main {
+    padding-bottom: 18px;
+  }
+
+  h1 {
+    font-size: 1.35rem;
+  }
+
+  h2 {
+    font-size: 1.05rem;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     align-items: stretch;
+    background: rgba(17, 21, 19, 0.96);
+    border-bottom: 1px solid var(--line);
     flex-direction: column;
+    gap: 10px;
+    padding-top: 12px;
+    padding-bottom: 10px;
   }
 
-  .throw-grid,
-  .action-grid,
-  .camera-preview-row,
+  .tabs {
+    display: grid;
+    grid-auto-columns: max-content;
+    grid-auto-flow: column;
+    gap: 6px;
+    margin: 0 -10px;
+    overflow-x: auto;
+    padding: 0 10px 2px;
+    scrollbar-width: none;
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab {
+    min-height: 38px;
+    padding: 0 13px;
+    white-space: nowrap;
+  }
+
+  .start-shell {
+    align-items: start;
+    min-height: auto;
+    padding-top: 8px;
+  }
+
+  .panel {
+    box-shadow: none;
+    padding: 12px;
+  }
+
+  .panel-heading,
+  .stack {
+    gap: 11px;
+  }
+
+  .game-layout,
+  .two-column {
+    gap: 10px;
+  }
+
+  .scoreboard-panel {
+    order: -1;
+  }
+
+  .scoreboard-panel .panel-heading {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .scoreboard-panel .eyebrow {
+    display: none;
+  }
+
+  .match-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 10px;
+    padding: 8px;
+  }
+
+  .match-pill {
+    min-width: 0;
+    padding: 7px 6px;
+    text-align: center;
+  }
+
+  .match-pill strong {
+    font-size: 0.58rem;
+  }
+
+  .scoreboard {
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  .player-row {
+    min-height: 74px;
+    padding: 9px;
+  }
+
+  .player-number {
+    width: 34px;
+    height: 34px;
+    font-size: 0.9rem;
+  }
+
+  .player-row strong {
+    font-size: 1rem;
+  }
+
+  .player-row small {
+    font-size: 0.75rem;
+  }
+
+  .player-score {
+    font-size: 2rem;
+  }
+
+  .player-record {
+    gap: 4px;
+    margin-top: 5px;
+  }
+
+  .record-pill {
+    padding: 2px 6px;
+    font-size: 0.68rem;
+  }
+
+  .scoreboard + button {
+    min-height: 40px;
+    margin-top: 10px;
+  }
+
+  .current-player {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .current-player h2 {
+    overflow-wrap: anywhere;
+  }
+
+  .score-badge {
+    width: 88px;
+    min-width: 88px;
+  }
+
+  .score-badge span {
+    font-size: 1.75rem;
+  }
+
+  .score-badge small {
+    font-size: 0.68rem;
+  }
+
+  .throw-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .throw-grid input {
+    min-height: 58px;
+    font-size: 1.45rem;
+    padding: 0 8px;
+  }
+
+  .action-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 10px 0;
+  }
+
+  .action-grid button {
+    min-height: 48px;
+    padding: 0 8px;
+  }
+
   .calibration-toolbar,
   .settings-grid,
   .check-grid {
     grid-template-columns: 1fr;
   }
 
-  .score-badge {
-    width: 116px;
+  .status-line {
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 10px;
+    line-height: 1.25;
+  }
+
+  .checkout-panel {
+    margin-top: 10px;
+    padding: 10px;
+  }
+
+  .checkout-route {
+    align-items: center;
+    flex-direction: row;
+    padding: 8px;
+  }
+
+  .dart-pill {
+    min-width: 45px;
+    min-height: 38px;
+    font-size: 1rem;
+  }
+
+  .camera-preview-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .camera-preview {
+    min-height: 86px;
+    background-size: 14px 14px;
+    font-size: 0.85rem;
+  }
+
+  .board-placeholder {
+    min-height: 330px;
+  }
+
+  .board-placeholder button {
+    min-width: 62px;
+    min-height: 38px;
+    padding: 0 10px;
+  }
+
+  .module-list,
+  .roadmap {
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .module-list li,
+  .roadmap li,
+  .check-grid label {
+    padding: 10px;
+  }
+
+  .win-modal {
+    padding: 12px;
+  }
+
+  .win-card {
+    padding: 18px;
+  }
+
+  .win-card h2 {
+    font-size: 1.55rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .match-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .throw-grid {
+    grid-template-columns: 1fr;
   }
 
   .checkout-route {
@@ -647,6 +960,6 @@ main {
   }
 
   .dart-pill {
-    min-width: 48px;
+    min-width: 42px;
   }
 }

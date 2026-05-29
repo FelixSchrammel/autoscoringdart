@@ -328,15 +328,20 @@ function renderGame(options = {}) {
     row.className = `player-row ${index === game.currentPlayerIndex ? "is-active" : ""}`.trim();
     row.dataset.playerIndex = index;
     row.innerHTML = `
-      <div>
-        <strong>${item.name}</strong>
-        <small>${item.turns.length} Runden</small>
-        <div class="player-record">
-          <span class="record-pill">${item.legs} Legs</span>
-          <span class="record-pill">${item.sets} Saetze</span>
+      <div class="player-main">
+        <span class="player-number">P${index + 1}</span>
+        <div class="player-name-block">
+          <strong>${item.name}</strong>
+          <small>${index === game.currentPlayerIndex ? "Am Wurf" : `${item.turns.length} Runden`}</small>
         </div>
       </div>
-      <span class="player-score">${item.score}</span>
+      <div class="player-score-block">
+        <span class="player-score">${item.score}</span>
+        <div class="player-record">
+          <span class="record-pill">L ${item.legs}</span>
+          <span class="record-pill">S ${item.sets}</span>
+        </div>
+      </div>
     `;
     scoreboard.append(row);
   });
@@ -362,7 +367,12 @@ function renderMatchSummary() {
     return;
   }
 
-  matchSummary.textContent = `Satz ${game.currentSet} | Leg ${game.currentLeg} | ${game.legsPerSet} Legs pro Satz | ${game.setsToWin} Satz/Saetze zum Match`;
+  matchSummary.innerHTML = `
+    <span class="match-pill"><strong>Satz</strong>${game.currentSet}</span>
+    <span class="match-pill"><strong>Leg</strong>${game.currentLeg}</span>
+    <span class="match-pill"><strong>Legs/Satz</strong>${game.legsPerSet}</span>
+    <span class="match-pill"><strong>Saetze</strong>${game.setsToWin}</span>
+  `;
 }
 
 function createSnapshot() {
