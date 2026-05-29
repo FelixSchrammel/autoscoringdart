@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dart Autoscoring</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Prototype V1.0</p>
+        <h1>Dart Autoscoring</h1>
+      </div>
+      <nav class="tabs" aria-label="Ansichten">
+        <button class="tab is-active" data-view="start">Start</button>
+        <button class="tab" data-view="game">Spiel</button>
+        <button class="tab" data-view="calibration">Kalibrierung</button>
+        <button class="tab" data-view="setup">Setup</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="view is-visible" id="view-start" aria-labelledby="start-title">
+        <div class="start-shell">
+          <section class="panel start-panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Startscreen</p>
+              <h2 id="start-title">Spiel vorbereiten</h2>
+            </div>
+
+            <form id="setup-form" class="stack">
+              <fieldset>
+                <legend>Spielmodus</legend>
+                <div class="segmented-control">
+                  <label>
+                    <input type="radio" name="gameType" value="301">
+                    <span>301</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="gameType" value="501" checked>
+                    <span>501</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <label class="field">
+                <span>Spieleranzahl</span>
+                <select id="player-count" name="playerCount">
+                  <option value="1">1 Spieler</option>
+                  <option value="2" selected>2 Spieler</option>
+                  <option value="3">3 Spieler</option>
+                  <option value="4">4 Spieler</option>
+                </select>
+              </label>
+
+              <div class="settings-grid">
+                <label class="field">
+                  <span>Legs pro Satz</span>
+                  <select name="legsPerSet">
+                    <option value="1" selected>1 Leg</option>
+                    <option value="2">2 Legs</option>
+                    <option value="3">3 Legs</option>
+                    <option value="4">4 Legs</option>
+                    <option value="5">5 Legs</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Sätze</span>
+                  <select name="setsToWin">
+                    <option value="1" selected>1 Satz</option>
+                    <option value="2">2 Sätze</option>
+                    <option value="3">3 Sätze</option>
+                    <option value="4">4 Sätze</option>
+                    <option value="5">5 Sätze</option>
+                  </select>
+                </label>
+              </div>
+
+              <div id="player-fields" class="stack"></div>
+
+              <button class="primary-action" type="submit">Spiel starten</button>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-game" aria-labelledby="game-title">
+        <div class="game-layout">
+          <section class="panel throw-panel" aria-labelledby="throw-title">
+            <div class="current-player">
+              <div>
+                <p class="eyebrow">Aktueller Spieler</p>
+                <h2 id="current-player-name">Noch kein Spiel</h2>
+              </div>
+              <div class="score-badge">
+                <span id="current-score">-</span>
+                <small>Restscore</small>
+              </div>
+            </div>
+
+            <div class="throw-grid">
+              <label class="field detected-score">
+                <span>Erkannter Score</span>
+                <input id="detected-score" type="number" min="0" max="180" value="0">
+              </label>
+
+              <label class="field correction-score">
+                <span>Korrigierter Score</span>
+                <input id="corrected-score" type="number" min="0" max="180" placeholder="optional">
+              </label>
+            </div>
+
+            <div class="action-grid" aria-label="Score Aktionen">
+              <button id="confirm-score" class="primary-action" type="button">Bestaetigen</button>
+              <button id="save-correction" type="button">Korrigieren</button>
+              <button id="miss-score" type="button">Miss / 0</button>
+              <button id="undo-turn" type="button">Undo</button>
+            </div>
+
+            <div class="status-line" id="game-status" role="status">Starte ein Spiel, um Scores zu erfassen.</div>
+
+            <section class="checkout-panel" id="checkout-panel" aria-labelledby="checkout-title" hidden>
+              <div>
+                <p class="eyebrow">Checkout-Hilfe</p>
+                <h2 id="checkout-title">Beliebte Checkouts</h2>
+              </div>
+              <div id="checkout-list" class="checkout-list">
+                <p>Noch kein Spiel gestartet.</p>
+              </div>
+            </section>
+
+            <div class="camera-preview-row" aria-label="Kamera Vorschau">
+              <div class="camera-preview">
+                <span>Kamera 1</span>
+              </div>
+              <div class="camera-preview">
+                <span>Kamera 2</span>
+              </div>
+            </div>
+          </section>
+
+          <aside class="panel scoreboard-panel" aria-labelledby="scoreboard-title">
+            <div class="panel-heading">
+              <p class="eyebrow">Game Screen</p>
+              <h2 id="scoreboard-title">Scoreboard</h2>
+            </div>
+            <div class="match-summary" id="match-summary">Noch kein Match gestartet.</div>
+            <div id="scoreboard" class="scoreboard"></div>
+            <button id="new-game" type="button">Neues Spiel</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-calibration" aria-labelledby="calibration-title">
+        <div class="two-column">
+          <section class="panel">
+            <p class="eyebrow">Calibration Screen</p>
+            <h2 id="calibration-title">Board kalibrieren</h2>
+            <div class="calibration-toolbar">
+              <label class="field">
+                <span>Kamera</span>
+                <select>
+                  <option>Kamera 1</option>
+                  <option>Kamera 2</option>
+                </select>
+              </label>
+              <button type="button">Speichern</button>
+              <button type="button">Score testen</button>
+            </div>
+            <div class="board-placeholder" aria-label="Kalibrierflaeche">
+              <button style="--x:50%;--y:50%" type="button">Mitte</button>
+              <button style="--x:50%;--y:10%" type="button">20</button>
+              <button style="--x:12%;--y:50%" type="button">Links</button>
+              <button style="--x:88%;--y:50%" type="button">Rechts</button>
+              <button style="--x:50%;--y:90%" type="button">Unten</button>
+            </div>
+          </section>
+
+          <aside class="panel">
+            <p class="eyebrow">Naechste Phasen</p>
+            <h2>Module</h2>
+            <ul class="module-list">
+              <li><strong>OpenCV</strong><span>Dart-Erkennung aus Vorher/Nachher-Bildern</span></li>
+              <li><strong>FastAPI</strong><span>Routen fuer Spiel, Kameras und Kalibrierung</span></li>
+              <li><strong>SQLite</strong><span>Optionale Speicherung von Spielen und Turns</span></li>
+              <li><strong>WebSocket/Polling</strong><span>Live-Aktualisierung fuer Kamera und Score</span></li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-setup" aria-labelledby="setup-title">
+        <div class="two-column">
+          <section class="panel">
+            <p class="eyebrow">Kamera Setup</p>
+            <h2 id="setup-title">Halterung und Licht</h2>
+            <div class="check-grid">
+              <label><input type="checkbox"> Kamera links oben fixiert</label>
+              <label><input type="checkbox"> Kamera rechts oben fixiert</label>
+              <label><input type="checkbox"> Kompletter Double-Ring sichtbar</label>
+              <label><input type="checkbox"> Gleichmaessige LED-Beleuchtung</label>
+              <label><input type="checkbox"> Kamera nach Kalibrierung nicht bewegt</label>
+              <label><input type="checkbox"> Testbilder gespeichert</label>
+            </div>
+          </section>
+
+          <aside class="panel">
+            <p class="eyebrow">Umsetzung</p>
+            <h2>Roadmap</h2>
+            <ol class="roadmap">
+              <li class="is-done">Manuelles Scoring</li>
+              <li>Spielerwechsel</li>
+              <li>Score Correction</li>
+              <li>Bust und Gewinner</li>
+              <li>Kamera-Livebild</li>
+              <li>Kalibrierung</li>
+              <li>Koordinate zu Score</li>
+              <li>OpenCV Differenzbild</li>
+            </ol>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div class="win-modal" id="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+      <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+      <section class="win-card">
+        <p class="eyebrow" id="win-kicker">Spiel gewonnen</p>
+        <h2 id="win-title">Gewinner</h2>
+        <p id="win-message" class="win-message"></p>
+        <button id="close-win-modal" class="primary-action" type="button">Weiter</button>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
